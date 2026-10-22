@@ -1,16 +1,18 @@
 import re
 
+import utils.transport
+import utils.session
 with open('uxupgrade.md', 'r', encoding='utf-8') as f:
     text = f.read()
 
-text = text.replace('# Moistello — Governance & Reputation UX Upgrade Plan', '# Moistello — Reputation UX Upgrade Plan')
+text = text.replace('# Moistello ï¿½ Governance & Reputation UX Upgrade Plan', '# Moistello ï¿½ Reputation UX Upgrade Plan')
 text = text.replace('fully-governed, ', '')
 text = text.replace(' | Governance Votes |', ' |')
 text = re.sub(r' \| \d+x \|', ' |', text)
 
 text = re.sub(r'## 2\. Governance System.*?---', '---', text, flags=re.DOTALL)
 
-text = re.sub(r'### Phase B — Governance Contract \(3 days\).*?### Phase C — Circle Integration \(1 day\)', '### Phase B — Circle Integration (1 day)', text, flags=re.DOTALL)
+text = re.sub(r'### Phase B ï¿½ Governance Contract \(3 days\).*?### Phase C ï¿½ Circle Integration \(1 day\)', '### Phase B ï¿½ Circle Integration (1 day)', text, flags=re.DOTALL)
 
 text = re.sub(r'- \[ \] Add governance voting UI to /governance route\n', '', text)
 text = re.sub(r'- \[ \] Add proposal creation form with action builder\n', '', text)
@@ -28,7 +30,7 @@ text = re.sub(r'\| Proposal spam.*?\|\n', '', text)
 text = re.sub(r'  ? 3x Governance Vote Power.*?\n', '', text)
 text = re.sub(r'  ?? 5x Governance Vote Power.*?\n', '', text)
 
-text = re.sub(r' — ?? Governance: \d+x votes', '', text)
+text = re.sub(r' ï¿½ ?? Governance: \d+x votes', '', text)
 
 with open('uxupgrade.md', 'w', encoding='utf-8') as f:
     f.write(text)
